@@ -1,2 +1,10 @@
 pillow==13.0.0
 pygame==2.6.1
+#load 1 song
+#play 1 song
+#change/play song
+#connect 5 & 7
+#short image
+#make a dictionary
+#{song "mp3"
+#art png}
