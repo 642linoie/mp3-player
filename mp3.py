@@ -3,22 +3,26 @@ import tkinter as tk
 import pygame
 def music_player():
     pygame.init()
-    choice = input("what song would you like to play? here are the options: \n 1) santa tell me \n 2) snowman")
-    false = True
-    while false == True:    
+    choice = None
+    while True:
+        choice = input("what song would you like to play? here are the options: \n 1) santa tell me \n 2) snowman\n")  
         if choice == "1":
             pygame.mixer.music.load("Ariana Grande – Santa Tell Me.mp3")
+            image = Image.open("santa.jpg")
+            image.show()
             pygame.mixer.music.play()
-            pygame.time.Clock().tick(10)
-            false = False
-        if choice == "2":
+            break
+        elif choice == "2":
             pygame.mixer.music.load("Snowman - Sia (Lyrics).mp3")
+            im = Image.open("snowman.jpg")
+            im.show()
             pygame.mixer.music.play()
             pygame.time.Clock().tick(10)
-            false = False
-    if false == True:
-        print("that is not a valid choice")
-            
+            break
+        else:
+            print("you have not selected a valid song, please try again: ")
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
 music_player()
 window = tk.Tk()
 window.geometry("600x600")
