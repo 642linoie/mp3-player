@@ -1,6 +1,8 @@
 from PIL import Image
 import tkinter as tk
+import os
 import pygame
+window = tk.Tk()
 def music_player():
     pygame.init()
     choice = None
@@ -24,8 +26,15 @@ def music_player():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
 music_player()
-window = tk.Tk()
-window.geometry("600x600")
-tk.Label(window, text = "Top", bg = "lightblue").pack(fill="x")
-tk.Label(window, text = "Middle", bg = "lightgreen").pack(fill="both", expand = True)
-tk.Label(window, text = "Bottom", bg = "lightpink").pack(fill="x")
+
+playing = False
+pygame.mixer.music.load("Ariana Grande – Santa Tell Me.mp3")
+window.title("music")
+def popup():
+    gui = tk.Toplevel(window)
+    gui.title("music player")
+    gui.geometry("250x150")
+    label = tk.Label(gui, text = "pause/play")
+    label.pack(pady=20)
+popup()
+window.mainloop()
